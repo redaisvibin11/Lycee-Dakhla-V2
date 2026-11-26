@@ -1,6 +1,6 @@
-lazy import os
-lazy import sqlite3
-lazy import requests
+import os
+import sqlite3
+import requests
 
 IS_VERCEL = bool(os.environ.get("VERCEL"))
 DB_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "school.db")

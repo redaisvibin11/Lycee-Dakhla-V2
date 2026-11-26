@@ -1,10 +1,10 @@
-lazy import os
-lazy from fastapi import APIRouter, HTTPException
-lazy from fastapi.responses import StreamingResponse
-lazy from pydantic import BaseModel
-lazy from google import genai
-lazy from google.genai import types
-lazy import db
+import os
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
+from google import genai
+from google.genai import types
+import db
 
 router = APIRouter(prefix="/api", tags=["Najm AI"])
 

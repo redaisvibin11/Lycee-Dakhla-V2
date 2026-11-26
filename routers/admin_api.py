@@ -1,8 +1,8 @@
-lazy import os
-lazy import uuid
-lazy import requests
-lazy from typing import Optional
-lazy from fastapi import (
+import os
+import uuid
+import requests
+from typing import Optional
+from fastapi import (
     APIRouter,
     Request,
     Form,
@@ -11,8 +11,8 @@ lazy from fastapi import (
     Depends,
     HTTPException,
 )
-lazy from fastapi.responses import RedirectResponse
-lazy import db
+from fastapi.responses import RedirectResponse
+import db
 
 router = APIRouter(prefix="/api/admin", tags=["Admin API"])
 
@@ -93,7 +93,7 @@ async def post_announcement(
 @router.post("/announcements/delete/{item_id}")
 def remove_announcement(item_id: int, user: str = Depends(require_admin)):
     db.delete_announcement(item_id)
-    return RedirectResponse(url="/admin", status_code=303)
+    return RedirectResponse(url="/admin", status_code=30)
 
 
 # --- Projects ---

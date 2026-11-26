@@ -1,6 +1,6 @@
-lazy from fastapi import APIRouter, Request
-lazy from fastapi.responses import HTMLResponse, RedirectResponse
-lazy import db
+from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+import db
 
 router = APIRouter(tags=["pages"])
 

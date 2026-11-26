@@ -1,8 +1,8 @@
-lazy import os
-lazy from fastapi import APIRouter, Request, HTTPException
-lazy from fastapi.responses import RedirectResponse
-lazy from authlib.integrations.starlette_client import OAuth
-lazy import db
+import os
+from fastapi import APIRouter, Request, HTTPException
+from fastapi.responses import RedirectResponse
+from authlib.integrations.starlette_client import OAuth
+import db
 
 router = APIRouter(prefix="/admin", tags=["Auth"])
 
