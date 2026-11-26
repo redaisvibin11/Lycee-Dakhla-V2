@@ -4,14 +4,12 @@
       "src": "api/main.py",
       "use": "@vercel/python",
       "config": {
-        "includeFiles": ["index.html", "admin.html", "style.css", "script.js"]
+        "includeFiles": ["templates/**", "static/**", "routers/**", "db.py"]
       }
     }
   ],
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "api/main.py"
-    }
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "api/main.py" }
   ]
 }
