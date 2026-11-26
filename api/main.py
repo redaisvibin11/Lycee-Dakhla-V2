@@ -1,11 +1,11 @@
-lazy import os
-lazy from fastapi import FastAPI
-lazy from fastapi.templating import Jinja2Templates
-lazy from fastapi.staticfiles import StaticFiles
-lazy from starlette.middleware.sessions import SessionMiddleware
-lazy import db
-lazy from routers import pages, auth, admin_api, chat
-lazy from jinja2 import pass_context
+import os
+from fastapi import FastAPI
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
+import db
+from routers import pages, auth, admin_api, chat
+from jinja2 import pass_context
 
 app = FastAPI(title="Lycee Dakhla", version="2.0.0")
 
