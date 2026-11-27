@@ -93,7 +93,7 @@ async def post_announcement(
 @router.post("/announcements/delete/{item_id}")
 def remove_announcement(item_id: int, user: str = Depends(require_admin)):
     db.delete_announcement(item_id)
-    return RedirectResponse(url="/admin", status_code=30)
+    return RedirectResponse(url="/admin", status_code=303)
 
 
 # --- Projects ---

@@ -19,7 +19,11 @@ app.add_middleware(
     https_only=bool(os.environ.get("VERCEL")),
 )
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# works whether this file is at the project root or inside api/
+BASE_DIR = (
+    _HERE if os.path.isdir(os.path.join(_HERE, "static")) else os.path.dirname(_HERE)
+)
 app.mount(
     "/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static"
 )
