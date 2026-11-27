@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 import db
 from routers import pages, auth, admin_api, chat
+from routers.formatting import rich_text
 from jinja2 import pass_context
 
 app = FastAPI(title="Lycee Dakhla", version="2.0.0")
@@ -40,6 +41,7 @@ def flask_compat_url_for(request, name, **path_params):
 
 
 templates.env.globals["url_for"] = flask_compat_url_for
+templates.env.filters["rich"] = rich_text
 try:
     db.init_db()
 except Exception as err:

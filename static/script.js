@@ -287,7 +287,7 @@ function sendChatMessage() {
 }
 
 function initExpandables() {
-  const VISIBLE_LINES = 5;
+  const VISIBLE_LINES = 8;
 
   document.querySelectorAll(".expandable").forEach((box) => {
     const text = box.querySelector(".ann-text");
@@ -298,7 +298,7 @@ function initExpandables() {
     const collapsedHeight = Math.round(lineHeight * VISIBLE_LINES);
 
     // Short announcements stay fully visible with no button
-    if (text.scrollHeight <= collapsedHeight + lineHeight) return;
+    if (text.scrollHeight <= collapsedHeight + lineHeight * 2) return;
 
     box.classList.add("collapsible");
     text.style.maxHeight = collapsedHeight + "px";
