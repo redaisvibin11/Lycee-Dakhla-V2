@@ -988,3 +988,103 @@ body.dark .theme-toggle-btn .icon-moon {
     transition: none !important;
   }
 }
+
+/* ---------- Announcement cards: image under title, expandable text ---------- */
+.announcement-card {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.announcement-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 8px 22px rgba(21, 27, 40, 0.1);
+  transform: translateY(-2px);
+}
+
+body.dark .announcement-card:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.announcement-card .card-content {
+  padding: 1.25rem 1.35rem 1.1rem;
+}
+
+.announcement-card .card-content h3 {
+  margin-bottom: 0.85rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.card-content .card-media.inline-media {
+  order: 0;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.ann-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.expandable {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.expand-fade {
+  display: none;
+}
+
+.expandable.collapsible .ann-text {
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.expandable.collapsible .expand-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(to top, var(--surface) 25%, transparent);
+  pointer-events: none;
+}
+
+.expandable.collapsible.expanded .expand-fade {
+  position: static;
+  height: auto;
+  background: none;
+  margin-top: 0.4rem;
+}
+
+.expand-btn {
+  pointer-events: auto;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.expand-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.expand-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

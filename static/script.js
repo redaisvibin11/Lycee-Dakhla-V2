@@ -285,3 +285,34 @@ function sendChatMessage() {
       if (typingEl) typingEl.setAttribute("hidden", "true");
     });
 }
+
+function initExpandables() {
+  const VISIBLE_LINES = 5;
+
+  document.querySelectorAll(".expandable").forEach((box) => {
+    const text = box.querySelector(".ann-text");
+    const btn = box.querySelector(".expand-btn");
+    if (!text || !btn) return;
+
+    const lineHeight = parseFloat(getComputedStyle(text).lineHeight) || 28;
+    const collapsedHeight = Math.round(lineHeight * VISIBLE_LINES);
+
+    // Short announcements stay fully visible with no button
+    if (text.scrollHeight <= collapsedHeight + lineHeight) return;
+
+    box.classList.add("collapsible");
+    text.style.maxHeight = collapsedHeight + "px";
+
+    btn.addEventListener("click", () => {
+      const expanded = box.classList.toggle("expanded");
+      text.style.maxHeight = expanded
+        ? text.scrollHeight + "px"
+        : collapsedHeight + "px";
+      const key = expanded ? "show_less" : "show_more";
+      btn.setAttribute("data-i18n", key);
+      btn.textContent = t(key);
+    });
+  });
+}
+
+window.addEventListener("load", initExpandables);
