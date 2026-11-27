@@ -30,7 +30,7 @@ def answer(payload: ChatRequest):
     ann_text = (
         "\n".join(
             [
-                f"- [{a["created_at"]}] {a["title"]}: {a["content"]}"
+                f"- [{a['created_at']}] {a['title']}: {a['content']}"
                 for a in announcements
             ]
         )
@@ -45,7 +45,7 @@ def answer(payload: ChatRequest):
     proj_text = (
         "\n".join(
             [
-                f" - {p["title"]} par {p["student_name"]}: {p["description"]}"
+                f" - {p['title']} par {p['student_name']}: {p['description']}"
                 for p in projects
             ]
         )
@@ -79,14 +79,15 @@ def answer(payload: ChatRequest):
     def generate():
         try:
             response_stream = client.models.generate_content_stream(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=text,
                 config=types.GenerateContentConfig(system_instruction=system_prompt),
             )
             for chunk in response_stream:
                 if chunk.text:
                     yield chunk.text
-        except Exception:
-            yield "Najm"
+        except Exception as err:
+            print(f"Gemini error: {err}")
+            yield "Sorry, something went wrong. Please try again."
 
     return StreamingResponse(generate(), media_type="text/plain")

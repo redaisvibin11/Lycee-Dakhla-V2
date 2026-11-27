@@ -119,12 +119,20 @@ def _run(sql, params=()):
     return _local_run(sql, params)
 
 
+_initialized = False
+
+
 def init_db():
+    global _initialized
+    if _initialized:
+        return
+    ok = True
     for stmt in SCHEMA:
         try:
             _run(stmt)
         except Exception:
-            pass
+            ok = False
+    _initialized = ok
 
 
 def execute_write(query, params=()):
